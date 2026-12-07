@@ -6,6 +6,14 @@ of this repo use the next patch with a suffix (`0.1.2-1`), see DECISIONS.md.
 
 <!-- new entries are inserted directly below this line -->
 
+## [0.1.2] - 2026-12-07
+
+Important for a farm that updates from version 0.1.1: the Stratum V2 address of the miners changes.
+
+- Braiins Proxy now uses its own authority key, valid only for your farm. The key is the last part of the Stratum V2 address. Every miner that connects over Stratum V2 needs the new address. Until a miner has it, the miner does not mine through the proxy. Miners on the Stratum V1 address are not affected.
+- The update prints the new address. The Overview page of the web interface shows it with a Copy button.
+- Braiins Proxy no longer carries the dev fee and the licenses of Braiins OS miners. A Braiins OS miner uses its own internet connection to Braiins for both, so the miners must reach the internet.
+
 ## [0.1.2-1] - 2026-11-26
 
 Maintenance release of the Umbrel package (Braiins Proxy 0.1.1 unchanged).
