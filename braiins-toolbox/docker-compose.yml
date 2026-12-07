@@ -8,7 +8,7 @@ services:
 
   web:
     # TODO: move to a Braiins-owned registry before official-store submission
-    image: ghcr.io/tgr-braiins/braiins-toolbox:26.11@sha256:50deba2ab226b79993083a5b591da68efae9cfb3fd5e90eb283d6c00f85b10b8
+    image: ghcr.io/tgr-braiins/braiins-toolbox:26.12@sha256:510ce46aeb4004d0b9270a4e7b716f05a087b3d0248a5b62f6477bc905e16a99
     user: "1000:1000"
     init: true
     restart: on-failure
