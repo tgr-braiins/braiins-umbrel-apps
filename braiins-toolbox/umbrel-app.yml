@@ -2,7 +2,7 @@ manifestVersion: 1
 id: braiins-toolbox
 category: bitcoin
 name: Braiins Toolbox
-version: "26.11"
+version: "26.12"
 tagline: Scan, monitor, and batch-manage your ASIC miners
 description: >-
   Braiins Toolbox is Braiins' tool for managing ASIC miners at scale, running
@@ -32,23 +32,19 @@ description: >-
   Report problems with the Umbrel package at
   github.com/tgr-braiins/braiins-umbrel-apps.
 releaseNotes: |-
-  Braiins **Toolbox 26.11** adds the Continuous Tuner as a tuner type in the CLI, accepts Stratum V1 over TLS pool URLs, warns about unsecured pool connections, detects LuxOS 2026.11.x again, and brings device list, error message, and logging fixes.
+  Braiins **Toolbox 26.12** brings the tuner type to the GUI, makes the unsecured pool warning more accurate, fixes a crash on older x86_64 CPUs, and updates the trusted TLS root certificates.
 
   ## GUI
-  - Pool settings accept `stratum+ssl://` and `stratum+tls://` URLs, so you can move miners running Braiins OS 26.11 or newer to Stratum V1 over TLS.
-  - **Unsecured pool connection warning**: the device list and the pool settings show a warning when a pool uses plain Stratum V1 (`stratum+tcp://`), with a link to Connection Security.
-  - Fixed the Advanced Settings filter in the device list being ignored. The list and "Select All" included devices outside the filter, so a batch action could run on more devices than were shown.
-  - The GUI shows links in device error messages as clickable, and download errors give the cause, for example DNS.
-
-  ## CLI
-  - New `tuner type` command sets the tuner type (`normal`, `continuous` or `default`) on miners running Braiins OS 26.11 or newer.
-  - `firmware install` has a new `--tuner-type` option.
-  - `miner set-pool-urls` and `firmware install` accept `stratum+ssl://` pool URLs.
+  - The device list shows the tuner type of miners running Braiins OS, and you can filter and sort by it.
+  - You can set the tuner type (`normal`, `continuous` or `default`) in the Performance and Install actions on miners running Braiins OS 26.11 or newer. In a mixed selection, the setting applies only to Braiins OS miners and does not block the change on other miners.
+  - The unsecured pool connection warning counts only enabled pools. A disabled `stratum+tcp://` pool no longer triggers it.
+  - The device list pool column and the Pool Presets page mark pools that use plain Stratum V1 (`stratum+tcp://`).
 
   ## CLI & GUI
-  - LuxOS 2026.11.x is detected again (26.09 failed to detect it).
-  - Advanced settings show deprecated settings and the Braiins OS versions that support them, in both the GUI and the CLI.
-  - Toolbox no longer crashes when a log file is missing, and logging no longer stops after a failed log rotation.
+  - Toolbox no longer crashes on x86_64 CPUs without SSE4.1, for example older Intel Xeon processors.
+  - When you install with the latest release and set a tuner type, Toolbox checks the release it actually installs. If that release is older than Braiins OS 26.11, Toolbox ignores the tuner type and logs a warning.
+  - When the Antminer unlock fails before it starts, Toolbox logs the cause.
+  - Toolbox no longer trusts the emSign root certificates that Mozilla and Chrome distrusted, or the other root certificates that Mozilla has removed.
 
 developer: Braiins
 website: https://braiins.com/toolbox
