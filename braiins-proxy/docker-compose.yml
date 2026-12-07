@@ -10,7 +10,7 @@ services:
   # on the host network (below) and so is not a service the app proxy can
   # name. Only the web interface passes through here, never miner traffic.
   web:
-    image: ghcr.io/tgr-braiins/braiins-proxy:0.1.2-1@sha256:d2d7f339bb6b68b10c55787f7fe62ab5f313d5891b082b50ef806f7ded888b5a
+    image: ghcr.io/tgr-braiins/braiins-proxy:0.1.2@sha256:92ff54e57b28048b9a094540cae359a87cbc4348f1bc1def6bf3a05a0d3999a5
     user: "1000:1000"
     init: true
     restart: on-failure
@@ -18,7 +18,7 @@ services:
     command: ["TCP-LISTEN:8080,fork,reuseaddr", "TCP:10.21.0.1:24550"]
 
   proxy:
-    image: ghcr.io/tgr-braiins/braiins-proxy:0.1.2-1@sha256:d2d7f339bb6b68b10c55787f7fe62ab5f313d5891b082b50ef806f7ded888b5a
+    image: ghcr.io/tgr-braiins/braiins-proxy:0.1.2@sha256:92ff54e57b28048b9a094540cae359a87cbc4348f1bc1def6bf3a05a0d3999a5
     user: "1000:1000"
     init: true
     # the proxy exits on a fatal error and expects a supervisor to restart it

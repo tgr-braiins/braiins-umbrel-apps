@@ -2,7 +2,7 @@ manifestVersion: 1
 id: braiins-proxy
 category: bitcoin
 name: Braiins Proxy
-version: "0.1.2-1"
+version: "0.1.2"
 tagline: Connect all your miners to the pool through your Umbrel
 description: >-
   Braiins Proxy connects the miners at your site to Braiins Pool, or any
@@ -35,11 +35,11 @@ description: >-
   Report problems with the Umbrel package at
   github.com/tgr-braiins/braiins-umbrel-apps.
 releaseNotes: |-
-  Maintenance release of the Umbrel package (Braiins Proxy 0.1.1 unchanged).
+  Important for a farm that updates from version 0.1.1: the Stratum V2 address of the miners changes.
 
-  - The app now shows the address your miners can actually reach: your Umbrel's address on your network. Before, it showed an internal address that did not work.
-  - If your Umbrel has several addresses (cable and Wi-Fi, or a VPN), you can choose the right one in the app.
-  - You can now use any mining port set in the app's settings, not only 3333–3339.
+  - Braiins Proxy now uses its own authority key, valid only for your farm. The key is the last part of the Stratum V2 address. Every miner that connects over Stratum V2 needs the new address. Until a miner has it, the miner does not mine through the proxy. Miners on the Stratum V1 address are not affected.
+  - The update prints the new address. The Overview page of the web interface shows it with a Copy button.
+  - Braiins Proxy no longer carries the dev fee and the licenses of Braiins OS miners. A Braiins OS miner uses its own internet connection to Braiins for both, so the miners must reach the internet.
 
 developer: Braiins
 website: https://braiins.com
