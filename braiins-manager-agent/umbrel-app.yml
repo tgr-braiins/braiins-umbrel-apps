@@ -2,7 +2,7 @@ manifestVersion: 1.1
 id: braiins-manager-agent
 category: bitcoin
 name: Braiins Manager Agent
-version: "4.16.0"
+version: "4.17.0"
 tagline: Connect the miners on your local network to Braiins Manager
 description: >-
   Braiins Manager Agent connects mining devices on your local network to
@@ -28,15 +28,16 @@ description: >-
   Report problems with the Umbrel package at
   github.com/tgr-braiins/braiins-umbrel-apps.
 releaseNotes: |-
-  The Braiins Manager Agent **4.16.0** release adds support for TLS/SSL pools on Braiins OS 26.11 and newer.
+  The Braiins Manager Agent 4.17.0 release adds hashrate targets, makes data delivery more reliable, and improves error reporting.
 
   ### New
-  - Pool configuration now accepts TLS pools (`stratum+tls`, `stratum+ssl`) on miners with Braiins OS 26.11 or newer. On a miner with older Braiins OS or other firmware, the change is refused before it starts, with a clear reason.
-  - The agent now reports the tuner type (normal or continuous) of Braiins OS miners. Braiins OS older than 26.11 does not report it.
+  - Hashrate target: Braiins Manager can set a hashrate target on a miner, and resume the miner in the same step.
 
   ### Improved
-  - Pools that a miner reports without a scheme, for example `btc.viabtc.io:3333`, now show as plain Stratum V1 pools. Before, such pools were missing.
-  - A DPS change on a Braiins OS miner with the continuous tuner type is now refused with a clear reason, and DPS shows as disabled on such a miner.
+  - Offline Teraflux miners are now reported as a timeout, not as a fetch error.
+
+  ### Fixed
+  - One invalid data item could stop all scan results of a site from reaching Braiins Manager for up to an hour.
   &nbsp;
   &nbsp;
 
