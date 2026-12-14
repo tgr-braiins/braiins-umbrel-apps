@@ -3,9 +3,9 @@ FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5
 # set by BuildKit per platform; a default here would override it and put the
 # amd64 binary into the arm64 image
 ARG TARGETARCH
-ARG BMA_VERSION=4.16.0
-ARG SHA256_AMD64=f61df24d7c5613b3f47a5fc4c2611c211345259e1021920aa447544b6368d90e
-ARG SHA256_ARM64=94db46eb3b5bae94b56fca77e235631788e87af3bd74d1f5a0b86cd827f57430
+ARG BMA_VERSION=4.18.0
+ARG SHA256_AMD64=03eaebfc6b9a48233f8909b510abbc3dba26047ae1e72d6b13da4cbd05fdc5d5
+ARG SHA256_ARM64=0d50b7e6d54df4ff418082183c3296e17e36a6e2c8faa23913b5ea71b7c57f8a
 
 RUN apk add --no-cache ca-certificates curl dpkg
 

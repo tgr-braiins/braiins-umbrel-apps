@@ -13,6 +13,31 @@ workflow opens a bump PR.
 
 <!-- new entries are inserted directly below this line -->
 
+## [4.18.0] - 2026-12-14
+
+The Braiins Manager Agent 4.18.0 release spreads scheduled network scans over time, so that they put less load on your network.
+
+### Improved
+- Resync scans are optimized: the agent now spreads them over time and goes through the addresses in a mixed order, to balance the load on the network. Initial and manual scans run at the same speed as before.
+- Improved Braiins OS installation and restore actions to ensure immediate and reliable stats polling.
+
+For help, bug reports, or feature requests, please create a [support ticket](https://help.braiins.com/en/support/tickets/new)
+
+## [4.17.0] - 2026-12-10
+
+The Braiins Manager Agent 4.17.0 release adds hashrate targets, makes data delivery more reliable, and improves error reporting.
+
+### New
+- Hashrate target: Braiins Manager can set a hashrate target on a miner, and resume the miner in the same step.
+
+### Improved
+- Offline Teraflux miners are now reported as a timeout, not as a fetch error.
+
+### Fixed
+- One invalid data item could stop all scan results of a site from reaching Braiins Manager for up to an hour.
+
+For help, bug reports, or feature requests, please create a [support ticket](https://help.braiins.com/en/support/tickets/new)
+
 ## [4.16.0] - 2026-11-25
 
 The Braiins Manager Agent **4.16.0** release adds support for TLS/SSL pools on Braiins OS 26.11 and newer.
